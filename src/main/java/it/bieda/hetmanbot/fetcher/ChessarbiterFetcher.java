@@ -107,7 +107,7 @@ public class ChessarbiterFetcher implements Fetcher {
 
     private static List<Tournament> fetchAllTournaments() throws IOException {
         List<Tournament> tournaments = new ArrayList<>();
-        Document doc = Jsoup.connect(BASE_URL + TOURNAMENT_LIST).get();
+        Document doc = Jsoup.connect(BASE_URL + TOURNAMENT_LIST).maxBodySize(0).get();
         var rows = doc.select("tr");
 
         rows.forEach(row -> {
